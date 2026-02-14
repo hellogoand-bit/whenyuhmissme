@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, Sona 💌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f8e8e8, #e8d5e8, #f5f5dc);
+            color: #5a4a5a;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Floating Hearts Animation */
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff69b4;
+            animation: float 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .heart:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .heart:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .heart:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .heart:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .heart:nth-child(7) { left: 70%; animation-delay: 6s; }
+        .heart:nth-child(8) { left: 80%; animation-delay: 7s; }
+        .heart:nth-child(9) { left: 90%; animation-delay: 8s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #d4a5d4;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #8b6b8b;
+        }
+
+        /* Cards Section */
+        .cards-section {
+            padding: 40px 0;
+        }
+
+        .cards-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d4a5d4;
+            margin-bottom: 30px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #d4a5d4;
+            margin-bottom: 10px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.5s;
+        }
+
+        .modal-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #5a4a5a;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #d4a5d4;
+        }
+
+        /* Hug Button */
+        .hug-button {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hug-btn {
+            background: linear-gradient(135deg, #ff69b4, #d4a5d4);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .hug-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Final Note */
+        .final-note {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #5a4a5a;
+            animation: fadeIn 2s ease-in;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .modal-content { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts">
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+        <div class="heart">💓</div>
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+        <div class="heart">💓</div>
+        <div class="heart">💖</div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Open When You Miss Me, Babeee 💌</h1>
+            <p>For Sona — from someone who admires you every single day. </p>
+        </section>
+
+        <!-- Open When Cards Section -->
+        <section class="cards-section">
+            <h2 class="cards-title">Open When...</h2>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('miss')">
+                    <h3>Open when you miss me</h3>
+                </div>
+                <div class="card" onclick="openModal('sleep')">
+                    <h3>Open when you can’t sleep</h3>
+                </div>
+                <div class="card" onclick="openModal('sad')">
+                    <h3>Open when you’re sad</h3>
+                </div>
+                <div class="card" onclick="openModal('unloved')">
+                    <h3>Open when you feel unloved</h3>
+                </div>
+                <div class="card" onclick="openModal('overthinking')">
+                    <h3>Open when you’re overthinking</h3>
+                </div>
+                <div class="card" onclick="openModal('hug')">
+                    <h3>Open when you need a hug</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Click for a Hug Button -->
+        <section class="hug-button">
+            <button class="hug-btn" onclick="openModal('hugBtn')">Click for a Hug 🤍</button>
+        </section>
+
+        <!-- Final Love Note -->
+        <section class="final-note">
+            <p>Distance didn’t stop me from choosing you and I will wake up and always choose you no matter what. I owe you more than words can even define and I love ya more than anything babe.</p>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-miss" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('miss')">&times;</span>
+            <p>Hey my babeee. I know the distance feels loud sometimes and trust me babe if I was there right now I would have hugged u soo bad ngl. Just close ur eyes and feel me right there with yuh babeee. Love ya babe.</p>
+        </div>
+    </div>
+
+    <div id="modal-sleep" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('sleep')">&times;</span>
+            <p>Your thoughts are being too loud so let me cut through those noises for a second. But babe u are loved, u are safe and u are not alone. inhale... hold... exhale. If u fall asleep reading this, good, if not i will always be down for a sleep call. Neverthless I will be there in yo dreams. Love ya babe. </p>
+        </div>
+    </div>
+
+    <div id="modal-sad" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('sad')">&times;</span>
+            <p>Come here, my babeeee.
+You don’t always have to be strong especially when u with me. You don’t have to pretend you’re okay.
+Whatever hurt you today doesn’t get to decide your worth.
+I’m proud of you even on the days you feel like you did nothing right.
+You’re doing your best in a world that doesn’t always make it easy.
+Let yourself feel what you need to feel.
+I’m right here with you no matter what babeeee — even if it’s through a screen. Love ya babe.</p>
+        </div>
+    </div>
+
+    <div id="modal-unloved" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('unloved')">&times;</span>
+            <p>My babeeee,
+If your heart feels a little empty right now, let me fill that space for a moment.
+I choose you.
+Not only on good days. Not only when it’s easy. I choose you on the quiet days too.
+Distance doesn’t make you any less mine.
+If anything, it reminds me how much I care about you.
+You matter to me in ways I don’t always know how to explain.
+Read this again if you need to.
+I’m not going anywhere, babeeee. I’m yours. Love ya babe.</p>
+        </div>
+    </div>
+
+    <div id="modal-overthinking" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('overthinking')">&times;</span>
+            <p>Hey babeeee,
+Your brain is being too loud again, I know.
+Not every thought it throws at you is true.
+Not every fear is a warning.
+Sometimes your heart just needs reassurance.
+So here it is:
+I care about you.
+I love you.
+I’m not leaving.
+You don’t have to earn my love.
+You already have it, babeeee. Love ya babe </p>
+        </div>
+    </div>
+
+    <div id="modal-hug" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('hug')">&times;</span>
+            <p>This is your hug, babeeee.
+Not the quick one.
+The long one where you can finally relax your shoulders.
+The kind where you feel a little lighter after.
+The kind where you don’t have to pull away yet.
+Stay here for a moment.
+I’ve got you, babeeee. Always. So just let down all of your guards and just be in this moment for long. Love ya babe. </p>
+        </div>
+    </div>
+
+    <div id="modal-hugBtn" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('hugBtn')">&times;</span>
+            <p>Close your eyes, babeeee.
+I’m wrapping my arms around you right now.
+Rest here for a second.
+You don’t have to be strong when you’re with me.</p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(type) {
+            document.getElementById('modal-' + type).style.display = 'flex';
+        }
+
+        function closeModal(type) {
+            document.getElementById('modal-' + type).style.display = 'none';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
